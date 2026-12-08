@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Mighty Si Roque | Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f8f7ff;
+    color: #383653;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 255px;
+    background: white;
+    padding: 28px 20px;
+    border-right: 1px solid #eeeaf7;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    color: #7865d8;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+    margin-bottom: 40px;
+}
+
+.logo span {
+    display: block;
+    font-size: 10px;
+    color: #aaa5bf;
+    letter-spacing: 1.5px;
+}
+
+.nav-title {
+    color: #aaa5bf;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 15px 10px;
+}
+
+.nav-link {
+    display: block;
+    text-decoration: none;
+    color: #77738f;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    background: #f0edff;
+    color: #7865d8;
+}
+
+.logout {
+    margin-top: auto;
+    color: #d16b8b;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 24px;
+}
+
+.admin-label {
+    background: white;
+    padding: 10px 17px;
+    border-radius: 25px;
+    color: #7865d8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.welcome {
+    background: linear-gradient(110deg, #7865d8, #ad92e8);
+    color: white;
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: #f3efff;
+    line-height: 1.8;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #eeeaf7;
+    border-radius: 17px;
+    padding: 20px;
+}
+
+.stat-card .icon {
+    font-size: 25px;
+}
+
+.stat-card h3 {
+    color: #9995aa;
+    font-size: 11px;
+    margin: 12px 0 5px;
+}
+
+.stat-card strong {
+    font-size: 27px;
+    color: #514b7d;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 25px;
+    border: 1px solid #eeeaf7;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 17px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    border: none;
+    padding: 11px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.primary-btn {
+    background: #7865d8;
+    color: white;
+}
+
+.secondary-btn {
+    background: #f0edff;
+    color: #7865d8;
+}
+
+.strands {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.strand {
+    text-align: center;
+    padding: 18px 8px;
+    border-radius: 13px;
+}
+
+.strand h3 {
+    font-size: 12px;
+}
+
+.strand p {
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.stem { background: #e3f1ff; }
+.abm { background: #fff0d8; }
+.humss { background: #fbe4ef; }
+.gas { background: #e8e5ff; }
+.tvl { background: #e4f6e5; }
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #f0eef5;
+    font-size: 12px;
+}
+
+th {
+    color: #9995aa;
+    font-weight: 700;
+}
+
+td {
+    color: #625d79;
+}
+
+.status {
+    background: #fff0d8;
+    color: #b27a22;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.note {
+    color: #9995aa;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .strands {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .nav-title {
+        display: none;
+    }
+
+    .nav-link {
+        display: inline-block;
+        padding: 9px 11px;
+        margin: 3px;
+    }
+
+    .logout {
+        margin-top: 5px;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .strands {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="logo">
+        MATH MIGHTY SI ROQUE
+        <span>ADMINISTRATION PANEL</span>
+    </div>
+
+    <div class="nav-title">ADMIN MENU</div>
+
+    <a href="dashboard.html" class="nav-link active">🏠 Dashboard</a>
+    <a href="#" class="nav-link">👩‍🎓 Student Records</a>
+    <a href="#" class="nav-link">📚 Learning Modules</a>
+    <a href="#" class="nav-link">📝 Assessments</a>
+    <a href="#" class="nav-link">📊 Reports</a>
+
+    <a href="../index.html" class="nav-link logout">↪ Log Out</a>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <h1>Admin Dashboard</h1>
+        <div class="admin-label">⚙️ Administrator</div>
+    </div>
+
+    <section class="welcome">
+        <h2>Welcome, Administrator! 👋</h2>
+        <p>
+            Manage Grade 11 student records, organize learning
+            materials, and monitor the mathematics intervention
+            program.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="icon">👩‍🎓</div>
+            <h3>Total Students</h3>
+            <strong id="totalStudents">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">📚</div>
+            <h3>Learning Modules</h3>
+            <strong id="totalModules">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">📝</div>
+            <h3>Assessments</h3>
+            <strong id="totalAssessments">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">🎓</div>
+            <h3>Grade Level</h3>
+            <strong>11</strong>
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>Student Strand Distribution</h2>
+        </div>
+
+        <div class="strands">
+
+            <div class="strand stem">
+                <h3>STEM</h3>
+                <p>Science, Technology, Engineering, Mathematics</p>
+            </div>
+
+            <div class="strand abm">
+                <h3>ABM</h3>
+                <p>Accountancy, Business, Management</p>
+            </div>
+
+            <div class="strand humss">
+                <h3>HUMSS</h3>
+                <p>Humanities and Social Sciences</p>
+            </div>
+
+            <div class="strand gas">
+                <h3>GAS</h3>
+                <p>General Academic Strand</p>
+            </div>
+
+            <div class="strand tvl">
+                <h3>TVL</h3>
+                <p>Technical Vocational Livelihood</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>Student Records</h2>
+
+            <div class="actions">
+                <button class="secondary-btn" onclick="downloadTemplate()">
+                    Download CSV Template
+                </button>
+
+                <button class="primary-btn" onclick="showNotice()">
+                    + Add Students
+                </button>
+            </div>
+        </div>
+
+        <p class="note">
+            Student records will appear here after the admin
+            uploads the official Grade 11 student list.
+        </p>
+
+        <div class="table-wrap" style="margin-top:20px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>LRN</th>
+                        <th>Student Name</th>
+                        <th>Grade</th>
+                        <th>Strand</th>
+                        <th>Account Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTable">
+                    <tr>
+                        <td colspan="5" style="text-align:center;">
+                            No student records loaded yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>Mathematics Subjects</h2>
+        </div>
+
+        <p class="note">
+            📐 General Mathematics
+            <br><br>
+            📊 Statistics and Probability
+            <br><br>
+            These subjects will contain intervention
+            lessons, activities, and assessments.
+        </p>
+
+    </section>
+
+</main>
+</div>
+
+<script>
+function showNotice() {
+    alert("Student management will be available after the secure Supabase connection is configured.");
+}
+
+function downloadTemplate() {
+    const csv = "LRN,Full Name,Grade,Strand\n";
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "grade-11-student-template.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
