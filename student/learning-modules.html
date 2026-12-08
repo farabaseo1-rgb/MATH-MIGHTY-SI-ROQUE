@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Mighty Si Roque | Learning Modules</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f8f7ff;
+    color: #383653;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: white;
+    padding: 30px 20px;
+    border-right: 1px solid #eeeaf7;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 17px;
+    font-weight: 800;
+    color: #7865d8;
+    line-height: 1.5;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    display: block;
+    font-size: 10px;
+    color: #aaa5bf;
+    letter-spacing: 2px;
+}
+
+.nav-title {
+    color: #aaa5bf;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 15px 10px;
+}
+
+.nav-link {
+    padding: 13px 15px;
+    margin-bottom: 7px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #77738f;
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    background: #f0edff;
+    color: #7865d8;
+}
+
+.logout {
+    margin-top: auto;
+    color: #d16b8b;
+}
+
+.main {
+    flex: 1;
+    padding: 35px 45px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+}
+
+.student-info {
+    background: white;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    color: #77738f;
+}
+
+.intro {
+    background: linear-gradient(110deg, #8170dc, #b49ae9);
+    color: white;
+    padding: 32px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.intro h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.intro p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #f3efff;
+}
+
+.subject-selector {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.subject-btn {
+    border: 1px solid #e7e1f5;
+    background: white;
+    color: #77738f;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.subject-btn.active {
+    background: #7865d8;
+    color: white;
+    border-color: #7865d8;
+}
+
+.subject-heading {
+    margin-bottom: 18px;
+}
+
+.subject-heading h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.subject-heading p {
+    color: #9995aa;
+    font-size: 12px;
+}
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.module-card {
+    background: white;
+    border: 1px solid #eeeaf7;
+    border-radius: 18px;
+    padding: 23px;
+    transition: .2s;
+}
+
+.module-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(70,60,120,.07);
+}
+
+.module-icon {
+    font-size: 29px;
+    margin-bottom: 13px;
+}
+
+.week {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #f0edff;
+    color: #7865d8;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.module-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.module-card p {
+    font-size: 12px;
+    color: #9290a2;
+    line-height: 1.7;
+}
+
+.module-card button {
+    margin-top: 17px;
+    background: #7865d8;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: white;
+    border-radius: 18px;
+    padding: 40px 20px;
+    color: #9995aa;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main {
+        padding: 25px;
+    }
+}
+
+@media(max-width: 650px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .nav-title {
+        display: none;
+    }
+
+    .nav-link {
+        display: inline-block;
+        padding: 9px 12px;
+        margin: 3px;
+    }
+
+    .logout {
+        margin-top: 5px;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .modules {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            MATH MIGHTY SI ROQUE
+            <span>GRADE 11 LEARNING SPACE</span>
+        </div>
+
+        <div class="nav-title">STUDENT MENU</div>
+
+        <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+        <a href="learning-modules.html" class="nav-link active">📚 Learning Modules</a>
+        <a href="#" class="nav-link">✏️ Practice Activities</a>
+        <a href="#" class="nav-link">📊 My Progress</a>
+        <a href="#" class="nav-link">👤 My Profile</a>
+
+        <a href="../index.html" class="nav-link logout">↪ Log Out</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h1>Learning Modules</h1>
+            <div class="student-info">🎓 Grade 11</div>
+        </div>
+
+        <section class="intro">
+            <h2>Explore and Learn! 📚</h2>
+            <p>
+                Choose a mathematics subject and explore the
+                learning materials prepared to help you
+                strengthen your mathematical skills.
+            </p>
+        </section>
+
+        <div class="subject-selector">
+            <button class="subject-btn active" onclick="showSubject('general', this)">
+                📐 General Mathematics
+            </button>
+
+            <button class="subject-btn" onclick="showSubject('statistics', this)">
+                📊 Statistics and Probability
+            </button>
+        </div>
+
+        <section>
+            <div class="subject-heading">
+                <h2 id="subjectTitle">📐 General Mathematics</h2>
+                <p id="subjectDescription">
+                    Explore your General Mathematics learning materials.
+                </p>
+            </div>
+
+            <div class="modules" id="moduleContainer">
+                <div class="empty">
+                    📚 No published modules available yet.
+                    <br>
+                    Your teacher's published modules will appear here.
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+const subjects = {
+    general: {
+        title: "📐 General Mathematics",
+        description: "Explore your General Mathematics learning materials."
+    },
+    statistics: {
+        title: "📊 Statistics and Probability",
+        description: "Explore your Statistics and Probability learning materials."
+    }
+};
+
+function showSubject(subject, button) {
+    document.querySelectorAll(".subject-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.getElementById("subjectTitle").textContent =
+        subjects[subject].title;
+
+    document.getElementById("subjectDescription").textContent =
+        subjects[subject].description;
+
+    document.getElementById("moduleContainer").innerHTML = `
+        <div class="empty">
+            📚 No published modules available yet.
+            <br>
+            Your teacher's published modules will appear here.
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>

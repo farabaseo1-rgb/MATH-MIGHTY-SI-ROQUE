@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Mighty Si Roque | Student Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff1c9, #fce1ef, #dff3ff, #e4f8df);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 600px;
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            box-shadow: 0 20px 55px rgba(67, 77, 110, 0.15);
+        }
+
+        .welcome-panel {
+            background: linear-gradient(145deg, #7865d8, #a28be9);
+            color: white;
+            padding: 65px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-panel::before,
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .welcome-panel::before {
+            width: 260px;
+            height: 260px;
+            top: -90px;
+            right: -80px;
+        }
+
+        .welcome-panel::after {
+            width: 190px;
+            height: 190px;
+            bottom: -70px;
+            left: -65px;
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 45px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-panel h1 {
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-panel p {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #f3efff;
+            position: relative;
+            z-index: 1;
+        }
+
+        .math-symbols {
+            font-size: 35px;
+            font-weight: 800;
+            margin-top: 55px;
+            letter-spacing: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-panel {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-panel h2 {
+            color: #39335d;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #9290a2;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        label {
+            display: block;
+            color: #514d69;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 16px;
+            border: 1.5px solid #e5e2ef;
+            border-radius: 12px;
+            outline: none;
+            font-size: 14px;
+            margin-bottom: 22px;
+            background: #fcfbff;
+        }
+
+        input:focus {
+            border-color: #8875df;
+            box-shadow: 0 0 0 3px rgba(136,117,223,0.12);
+        }
+
+        button {
+            width: 100%;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #7967d9, #a18be8);
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            opacity: 0.92;
+        }
+
+        .notice {
+            margin-top: 25px;
+            text-align: center;
+            color: #9995a9;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        #message {
+            font-size: 13px;
+            margin-top: 15px;
+            text-align: center;
+            color: #c04d70;
+        }
+
+        @media (max-width: 750px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 40px 30px;
+            }
+
+            .brand {
+                margin-bottom: 25px;
+            }
+
+            .math-symbols {
+                margin-top: 25px;
+            }
+
+            .login-panel {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section class="welcome-panel">
+            <div class="brand">MATH MIGHTY SI ROQUE</div>
+
+            <h1>Make Math Your Superpower!</h1>
+
+            <p>
+                Welcome to your mathematics learning space.
+                Explore lessons, practice your skills, and
+                build confidence in General Mathematics and
+                Statistics and Probability.
+            </p>
+
+            <div class="math-symbols">＋ − × ÷</div>
+        </section>
+
+        <section class="login-panel">
+            <h2>Student Login</h2>
+
+            <p class="subtitle">
+                Sign in to continue your learning journey.
+            </p>
+
+            <form id="loginForm">
+                <label for="lrn">Learner Reference Number (LRN)</label>
+                <input
+                    type="text"
+                    id="lrn"
+                    placeholder="Enter your 12-digit LRN"
+                    maxlength="12"
+                    inputmode="numeric"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Log In</button>
+
+                <p id="message"></p>
+            </form>
+
+            <p class="notice">
+                For authorized Grade 11 students only.<br>
+                Need help accessing your account? Contact your teacher.
+            </p>
+        </section>
+
+    </main>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            document.getElementById("message").textContent =
+                "Student account authentication is not connected yet. Please wait for account activation.";
+        });
+    </script>
+
+</body>
+</html>

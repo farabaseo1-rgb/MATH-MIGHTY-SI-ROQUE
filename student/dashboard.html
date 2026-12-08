@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Mighty Si Roque | Student Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f8f7ff;
+    color: #383653;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 255px;
+    background: white;
+    padding: 30px 20px;
+    border-right: 1px solid #eeeaf7;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 17px;
+    font-weight: 800;
+    color: #7865d8;
+    line-height: 1.5;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    display: block;
+    font-size: 10px;
+    color: #aaa5bf;
+    letter-spacing: 2px;
+}
+
+.nav-title {
+    color: #aaa5bf;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 15px 10px;
+}
+
+.nav-link {
+    padding: 13px 15px;
+    margin-bottom: 7px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #77738f;
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    background: #f0edff;
+    color: #7865d8;
+}
+
+.logout {
+    margin-top: auto;
+    color: #d16b8b;
+}
+
+.main {
+    flex: 1;
+    padding: 35px 45px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.topbar h2 {
+    font-size: 22px;
+}
+
+.student-info {
+    background: white;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    color: #77738f;
+}
+
+.hero {
+    background: linear-gradient(110deg, #8170dc, #b49ae9);
+    padding: 40px;
+    border-radius: 22px;
+    color: white;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 14px;
+    color: #f3efff;
+    max-width: 500px;
+    line-height: 1.8;
+}
+
+.hero .decor {
+    position: absolute;
+    right: 45px;
+    top: 20px;
+    font-size: 75px;
+    opacity: .8;
+}
+
+.section-heading {
+    font-size: 19px;
+    margin: 30px 0 18px;
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.subject-card {
+    padding: 25px;
+    border-radius: 20px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.general {
+    background: #fff0ce;
+}
+
+.statistics {
+    background: #dff3ff;
+}
+
+.subject-icon {
+    font-size: 32px;
+}
+
+.subject-card h3 {
+    font-size: 17px;
+    margin: 12px 0 5px;
+}
+
+.subject-card p {
+    color: #77738f;
+    font-size: 12px;
+}
+
+.subject-card button,
+.quick-card button {
+    border: none;
+    padding: 10px 17px;
+    border-radius: 10px;
+    background: white;
+    color: #7865d8;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    align-self: flex-start;
+    margin-top: 15px;
+}
+
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.quick-card {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    border: 1px solid #eeeaf7;
+}
+
+.quick-card .icon {
+    font-size: 28px;
+}
+
+.quick-card h3 {
+    font-size: 14px;
+    margin: 12px 0 5px;
+}
+
+.quick-card p {
+    font-size: 11px;
+    color: #9691aa;
+    line-height: 1.6;
+}
+
+.progress-card {
+    background: #e5f5e5;
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 25px;
+}
+
+.progress-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.progress-card p {
+    font-size: 12px;
+    color: #6d856d;
+}
+
+@media(max-width: 850px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        padding: 25px;
+    }
+
+    .quick-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .nav-title {
+        display: none;
+    }
+
+    .nav-link {
+        display: inline-block;
+        margin: 3px;
+        padding: 9px 12px;
+    }
+
+    .logout {
+        margin-top: 5px;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .subjects,
+    .quick-links {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 28px;
+    }
+
+    .hero .decor {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            MATH MIGHTY SI ROQUE
+            <span>GRADE 11 LEARNING SPACE</span>
+        </div>
+
+        <div class="nav-title">STUDENT MENU</div>
+
+        <a href="dashboard.html" class="nav-link active">🏠 Dashboard</a>
+        <a href="#" class="nav-link">📚 Learning Modules</a>
+        <a href="#" class="nav-link">✏️ Practice Activities</a>
+        <a href="#" class="nav-link">📊 My Progress</a>
+        <a href="#" class="nav-link">👤 My Profile</a>
+
+        <a href="../index.html" class="nav-link logout">↪ Log Out</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h2>Student Dashboard</h2>
+            <div class="student-info">🎓 Grade 11 Student</div>
+        </div>
+
+        <section class="hero">
+            <div class="decor">🧮</div>
+            <h1>Welcome, Student!</h1>
+            <p>
+                Every problem is an opportunity to learn.
+                Explore your mathematics subjects and
+                discover what you can achieve!
+            </p>
+        </section>
+
+        <h2 class="section-heading">Your Mathematics Subjects</h2>
+
+        <section class="subjects">
+
+            <div class="subject-card general">
+                <div>
+                    <div class="subject-icon">📐</div>
+                    <h3>General Mathematics</h3>
+                    <p>Functions, business mathematics, and more.</p>
+                </div>
+                <button onclick="showNotice()">Explore Subject →</button>
+            </div>
+
+            <div class="subject-card statistics">
+                <div>
+                    <div class="subject-icon">📊</div>
+                    <h3>Statistics and Probability</h3>
+                    <p>Data analysis, probability, and statistics.</p>
+                </div>
+                <button onclick="showNotice()">Explore Subject →</button>
+            </div>
+
+        </section>
+
+        <h2 class="section-heading">Learning Center</h2>
+
+        <section class="quick-links">
+
+            <div class="quick-card">
+                <div class="icon">📖</div>
+                <h3>Learning Modules</h3>
+                <p>Review lessons and learning materials.</p>
+                <button onclick="showNotice()">Open</button>
+            </div>
+
+            <div class="quick-card">
+                <div class="icon">✏️</div>
+                <h3>Practice Activities</h3>
+                <p>Practice and strengthen your skills.</p>
+                <button onclick="showNotice()">Open</button>
+            </div>
+
+            <div class="quick-card">
+                <div class="icon">📈</div>
+                <h3>My Progress</h3>
+                <p>Monitor your learning development.</p>
+                <button onclick="showNotice()">View</button>
+            </div>
+
+        </section>
+
+        <section class="progress-card">
+            <h3>🌱 Your Learning Journey</h3>
+            <p>
+                Your progress will appear here once your
+                student account is activated and activities
+                are connected.
+            </p>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+function showNotice() {
+    alert("This section will be available once the learning modules and student accounts are connected.");
+}
+</script>
+
+</body>
+</html>
