@@ -196,6 +196,10 @@ body {
     color: white;
 }
 
+.primary-btn:hover {
+    background: #6653c4;
+}
+
 .secondary-btn {
     background: #f0edff;
     color: #7865d8;
@@ -340,7 +344,7 @@ td {
     <div class="nav-title">ADMIN MENU</div>
 
     <a href="dashboard.html" class="nav-link active">🏠 Dashboard</a>
-    <a href="#" class="nav-link">👩‍🎓 Student Records</a>
+    <a href="students.html" class="nav-link">👩‍🎓 Student Records</a>
     <a href="#" class="nav-link">📚 Learning Modules</a>
     <a href="#" class="nav-link">📝 Assessments</a>
     <a href="#" class="nav-link">📊 Reports</a>
@@ -440,7 +444,7 @@ td {
                     Download CSV Template
                 </button>
 
-                <button class="primary-btn" onclick="showNotice()">
+                <button class="primary-btn" onclick="location.href='students.html'">
                     + Add Students
                 </button>
             </div>
@@ -496,19 +500,22 @@ td {
 </div>
 
 <script>
-function showNotice() {
-    alert("Student management will be available after the secure Supabase connection is configured.");
-}
-
 function downloadTemplate() {
-    const csv = "LRN,Full Name,Grade,Strand\n";
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const csv = "LRN,Full Name,Grade Level,Strand\n";
+
+    const blob = new Blob([csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
     const url = URL.createObjectURL(blob);
 
     const link = document.createElement("a");
     link.href = url;
     link.download = "grade-11-student-template.csv";
+
+    document.body.appendChild(link);
     link.click();
+    document.body.removeChild(link);
 
     URL.revokeObjectURL(url);
 }

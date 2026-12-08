@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Mighty Si Roque | Student Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f7f4ff;
+    color: #37304d;
+}
+
+header {
+    background: linear-gradient(120deg, #a78bfa, #f9a8d4, #fcd34d);
+    padding: 25px 6%;
+    color: #34264f;
+}
+
+header h1 { margin: 0; font-size: 25px; }
+header p { margin: 5px 0 0; }
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px #5b477b12;
+}
+
+h2 { margin-top: 0; }
+
+input, select, button {
+    font: inherit;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1px solid #ddd4ee;
+}
+
+button {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: #eee7ff;
+    color: #6741b5;
+}
+
+.upload-area {
+    border: 2px dashed #c4b5fd;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    background: #faf8ff;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 27px;
+    color: #8b5cf6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 13px;
+}
+
+th { background: #f6f1ff; }
+
+.table-wrap { overflow-x: auto; }
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.success { color: #16834b; }
+.error { color: #d14343; }
+
+@media(max-width:600px) {
+    header h1 { font-size: 20px; }
+    .panel { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌈 Math Mighty Si Roque</h1>
+    <p>Admin Portal · Student Management</p>
+</header>
+
+<main>
+
+<section class="stats">
+    <div class="stat">
+        <span>Total Students</span>
+        <strong id="totalStudents">—</strong>
+    </div>
+    <div class="stat">
+        <span>Pending Accounts</span>
+        <strong id="pendingStudents">—</strong>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>📚 Upload Student List</h2>
+    <p>Upload the official Grade 11 student list in CSV format.</p>
+
+    <div class="upload-area">
+        <input type="file" id="csvFile" accept=".csv,text/csv">
+        <p>Required columns: LRN, Full Name, Grade Level, Strand</p>
+    </div>
+
+    <p id="fileInfo"></p>
+
+    <button id="previewBtn" class="secondary" disabled>
+        Preview Students
+    </button>
+
+    <button id="uploadBtn" disabled>
+        Save Student Records
+    </button>
+
+    <div id="message"></div>
+</section>
+
+<section class="panel">
+    <h2>👩‍🎓 Student Records</h2>
+
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search LRN or student name..."
+        style="width:100%; margin-bottom:15px;"
+    >
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>LRN</th>
+                    <th>Full Name</th>
+                    <th>Grade</th>
+                    <th>Strand</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable">
+                <tr><td colspan="5">Loading records...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+</main>
+
+<script type="module">
+import { supabase } from "../js/supabase.js";
+
+const csvFile = document.getElementById("csvFile");
+const previewBtn = document.getElementById("previewBtn");
+const uploadBtn = document.getElementById("uploadBtn");
+const message = document.getElementById("message");
+const fileInfo = document.getElementById("fileInfo");
+const studentTable = document.getElementById("studentTable");
+
+let previewRecords = [];
+let existingLRNs = new Set();
+let isAdmin = false;
+
+function showMessage(text, type = "") {
+    message.textContent = text;
+    message.className = type;
+}
+
+function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let cell = "";
+    let quoted = false;
+
+    for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"' && quoted && next === '"') {
+            cell += '"';
+            i++;
+        } else if (char === '"') {
+            quoted = !quoted;
+        } else if (char === "," && !quoted) {
+            row.push(cell.trim());
+            cell = "";
+        } else if ((char === "\n" || char === "\r") && !quoted) {
+            if (char === "\r" && next === "\n") i++;
+            row.push(cell.trim());
+            if (row.some(value => value !== "")) rows.push(row);
+            row = [];
+            cell = "";
+        } else {
+            cell += char;
+        }
+    }
+
+    row.push(cell.trim());
+    if (row.some(value => value !== "")) rows.push(row);
+
+    return rows;
+}
+
+async function checkAdmin() {
+    const { data: { user }, error } = await supabase.auth.getUser();
+
+    if (error || !user) {
+        showMessage("Please log in using an authorized admin account.", "error");
+        return false;
+    }
+
+    const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (profileError || !profile || profile.role !== "admin") {
+        showMessage("Access denied. Admin account required.", "error");
+        return false;
+    }
+
+    isAdmin = true;
+    return true;
+}
+
+async function loadStudents() {
+    const { data, error } = await supabase
+        .from("mmr_student_records")
+        .select("lrn, full_name, grade_level, strand, status")
+        .order("full_name");
+
+    if (error) {
+        studentTable.innerHTML =
+            `<tr><td colspan="5">Unable to load records: ${error.message}</td></tr>`;
+        return;
+    }
+
+    existingLRNs = new Set((data || []).map(s => String(s.lrn)));
+
+    document.getElementById("totalStudents").textContent = data.length;
+    document.getElementById("pendingStudents").textContent =
+        data.filter(s => s.status === "pending").length;
+
+    renderStudents(data);
+}
+
+function renderStudents(data) {
+    studentTable.innerHTML = "";
+
+    if (!data.length) {
+        studentTable.innerHTML =
+            '<tr><td colspan="5">No student records found.</td></tr>';
+        return;
+    }
+
+    data.forEach(student => {
+        const tr = document.createElement("tr");
+
+        [
+            student.lrn,
+            student.full_name,
+            student.grade_level,
+            student.strand,
+            student.status
+        ].forEach(value => {
+            const td = document.createElement("td");
+            td.textContent = value ?? "";
+            tr.appendChild(td);
+        });
+
+        studentTable.appendChild(tr);
+    });
+}
+
+csvFile.addEventListener("change", () => {
+    previewRecords = [];
+    previewBtn.disabled = !csvFile.files.length;
+    uploadBtn.disabled = true;
+    fileInfo.textContent = csvFile.files[0]?.name || "";
+    showMessage("");
+});
+
+previewBtn.addEventListener("click", async () => {
+    const file = csvFile.files[0];
+
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+        showMessage("CSV file must be smaller than 5 MB.", "error");
+        return;
+    }
+
+    const text = await file.text();
+    const rows = parseCSV(text);
+
+    if (rows.length < 2) {
+        showMessage("CSV file has no student rows.", "error");
+        return;
+    }
+
+    const headers = rows[0].map(h =>
+        h.replace(/^\uFEFF/, "").trim().toLowerCase()
+    );
+
+    const required = ["lrn", "full name", "grade level", "strand"];
+
+    if (!required.every(h => headers.includes(h))) {
+        showMessage(
+            "Missing columns. Required: LRN, Full Name, Grade Level, Strand.",
+            "error"
+        );
+        return;
+    }
+
+    const index = {
+        lrn: headers.indexOf("lrn"),
+        name: headers.indexOf("full name"),
+        grade: headers.indexOf("grade level"),
+        strand: headers.indexOf("strand")
+    };
+
+    const seen = new Set();
+    const records = [];
+    const errors = [];
+
+    rows.slice(1).forEach((row, i) => {
+        const lrn = (row[index.lrn] || "").trim();
+        const full_name = (row[index.name] || "").trim();
+        const grade_level = (row[index.grade] || "").trim();
+        const strand = (row[index.strand] || "").trim().toUpperCase();
+
+        if (!/^\d{12}$/.test(lrn)) {
+            errors.push(`Row ${i + 2}: LRN must contain exactly 12 digits.`);
+            return;
+        }
+
+        if (!full_name || !grade_level ||
+            !["STEM", "ABM", "HUMSS", "GAS", "TVL"].includes(strand)) {
+            errors.push(`Row ${i + 2}: Invalid or missing student details.`);
+            return;
+        }
+
+        if (seen.has(lrn) || existingLRNs.has(lrn)) {
+            errors.push(`Row ${i + 2}: Duplicate LRN ${lrn}.`);
+            return;
+        }
+
+        seen.add(lrn);
+
+        records.push({
+            lrn,
+            full_name,
+            grade_level,
+            strand,
+            status: "pending"
+        });
+    });
+
+    previewRecords = records;
+
+    renderStudents(records);
+
+    showMessage(
+        `${records.length} valid student records.\n` +
+        (errors.length ? errors.slice(0, 10).join("\n") : "No validation errors.") +
+        (errors.length > 10 ? `\nAnd ${errors.length - 10} more errors.` : ""),
+        errors.length ? "error" : "success"
+    );
+
+    uploadBtn.disabled = records.length === 0 || errors.length > 0;
+});
+
+uploadBtn.addEventListener("click", async () => {
+    if (!isAdmin || !previewRecords.length) return;
+
+    uploadBtn.disabled = true;
+    showMessage("Saving student records...");
+
+    const { data: { user } } = await supabase.auth.getUser();
+
+    const records = previewRecords.map(student => ({
+        ...student,
+        created_by: user.id
+    }));
+
+    const { error } = await supabase
+        .from("mmr_student_records")
+        .insert(records);
+
+    if (error) {
+        showMessage("Upload failed: " + error.message, "error");
+        uploadBtn.disabled = false;
+        return;
+    }
+
+    previewRecords = [];
+    csvFile.value = "";
+    fileInfo.textContent = "";
+    previewBtn.disabled = true;
+
+    showMessage("Student records successfully saved!", "success");
+    await loadStudents();
+});
+
+document.getElementById("searchInput").addEventListener("input", async event => {
+    const search = event.target.value.trim();
+
+    const { data, error } = await supabase
+        .from("mmr_student_records")
+        .select("lrn, full_name, grade_level, strand, status")
+        .or(`lrn.ilike.%${search}%,full_name.ilike.%${search}%`)
+        .order("full_name");
+
+    if (!error) renderStudents(data || []);
+});
+
+const allowed = await checkAdmin();
+
+if (allowed) {
+    await loadStudents();
+}
+</script>
+
+</body>
+</html>
