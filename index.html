@@ -1,10 +1,10 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Math Mighty Si Roque | Student Login</title>
+    <title>Math Mighty Si Roque | Login</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -120,7 +120,7 @@
         .subtitle {
             color: #9290a2;
             font-size: 14px;
-            margin-bottom: 35px;
+            margin-bottom: 30px;
         }
 
         label {
@@ -131,7 +131,7 @@
             margin-bottom: 9px;
         }
 
-        input {
+        input, select {
             width: 100%;
             padding: 15px 16px;
             border: 1.5px solid #e5e2ef;
@@ -140,14 +140,73 @@
             font-size: 14px;
             margin-bottom: 22px;
             background: #fcfbff;
+            color: #39335d;
         }
 
-        input:focus {
+        input:focus, select:focus {
             border-color: #8875df;
             box-shadow: 0 0 0 3px rgba(136,117,223,0.12);
         }
 
-        button {
+        select {
+            cursor: pointer;
+            appearance: auto;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 15px;
+            border: none;
+            background: transparent;
+            color: #7967d9;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            width: auto;
+            padding: 0;
+            margin: 0;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: -5px 0 20px;
+            gap: 10px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #777389;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: auto;
+            margin: 0;
+            accent-color: #7967d9;
+        }
+
+        .forgot {
+            color: #7967d9;
+            font-size: 12px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-button {
             width: 100%;
             border: none;
             padding: 16px;
@@ -160,7 +219,7 @@
             margin-top: 5px;
         }
 
-        button:hover {
+        .login-button:hover {
             opacity: 0.92;
         }
 
@@ -177,6 +236,11 @@
             margin-top: 15px;
             text-align: center;
             color: #c04d70;
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none;
         }
 
         @media (max-width: 750px) {
@@ -205,42 +269,72 @@
 
 <body>
 
-    <main class="container">
+<main class="container">
 
-        <section class="welcome-panel">
-            <div class="brand">MATH MIGHTY SI ROQUE</div>
+    <section class="welcome-panel">
+        <div class="brand">MATH MIGHTY SI ROQUE</div>
 
-            <h1>Make Math Your Superpower!</h1>
+        <h1>Make Math Your Superpower!</h1>
 
-            <p>
-                Welcome to your mathematics learning space.
-                Explore lessons, practice your skills, and
-                build confidence in General Mathematics and
-                Statistics and Probability.
-            </p>
+        <p>
+            Welcome to your mathematics learning space.
+            Explore lessons, practice your skills, and
+            build confidence in General Mathematics and
+            Statistics and Probability.
+        </p>
 
-            <div class="math-symbols">＋ − × ÷</div>
-        </section>
+        <div class="math-symbols">＋ − × ÷</div>
+    </section>
 
-        <section class="login-panel">
-            <h2>Student Login</h2>
+    <section class="login-panel">
 
-            <p class="subtitle">
-                Sign in to continue your learning journey.
-            </p>
+        <h2>Welcome Back!</h2>
 
-            <form id="loginForm">
+        <p class="subtitle">
+            Sign in to continue your learning journey.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="accountType">Gmail / Account Type</label>
+
+            <select id="accountType">
+                <option value="student" selected>Student</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <!-- STUDENT LOGIN -->
+            <div id="studentFields">
+
                 <label for="lrn">Learner Reference Number (LRN)</label>
+
                 <input
                     type="text"
                     id="lrn"
                     placeholder="Enter your 12-digit LRN"
                     maxlength="12"
                     inputmode="numeric"
-                    required
                 >
 
-                <label for="password">Password</label>
+            </div>
+
+            <!-- ADMIN LOGIN -->
+            <div id="adminFields" class="hidden">
+
+                <label for="email">Gmail / Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your admin email"
+                >
+
+            </div>
+
+            <label for="password">Password</label>
+
+            <div class="password-wrapper">
+
                 <input
                     type="password"
                     id="password"
@@ -248,27 +342,232 @@
                     required
                 >
 
-                <button type="submit">Log In</button>
+                <button
+                    type="button"
+                    class="toggle-password"
+                    id="togglePassword"
+                >
+                    Show
+                </button>
 
-                <p id="message"></p>
-            </form>
+            </div>
 
-            <p class="notice">
-                For authorized Grade 11 students only.<br>
-                Need help accessing your account? Contact your teacher.
-            </p>
-        </section>
+            <div class="options">
 
-    </main>
+                <label class="remember">
+                    <input type="checkbox" id="rememberMe">
+                    Remember Me
+                </label>
 
-    <script>
-        document.getElementById("loginForm").addEventListener("submit", function(event) {
-            event.preventDefault();
+                <a href="#" class="forgot" id="forgotPassword">
+                    Forgot Password?
+                </a>
 
-            document.getElementById("message").textContent =
-                "Student account authentication is not connected yet. Please wait for account activation.";
-        });
-    </script>
-<script type="module" src="./js/test-connection.js"></script>
+            </div>
+
+            <button type="submit" class="login-button" id="loginButton">
+                Log In
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <p class="notice" id="notice">
+            For authorized Grade 11 students only.<br>
+            Need help accessing your account? Contact your teacher.
+        </p>
+
+    </section>
+
+</main>
+
+<script type="module">
+
+import { supabase } from "./js/supabase.js";
+
+const accountType = document.getElementById("accountType");
+const studentFields = document.getElementById("studentFields");
+const adminFields = document.getElementById("adminFields");
+
+const lrnInput = document.getElementById("lrn");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+
+const message = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
+const notice = document.getElementById("notice");
+
+const loginForm = document.getElementById("loginForm");
+
+// ACCOUNT TYPE DROPDOWN
+accountType.addEventListener("change", function() {
+
+    message.textContent = "";
+
+    if (accountType.value === "student") {
+
+        studentFields.classList.remove("hidden");
+        adminFields.classList.add("hidden");
+
+        lrnInput.required = true;
+        emailInput.required = false;
+
+        notice.innerHTML =
+            "For authorized Grade 11 students only.<br>" +
+            "Need help accessing your account? Contact your teacher.";
+
+    } else {
+
+        studentFields.classList.add("hidden");
+        adminFields.classList.remove("hidden");
+
+        lrnInput.required = false;
+        emailInput.required = true;
+
+        notice.innerHTML =
+            "Authorized administrators only.";
+
+    }
+
+});
+
+// SHOW / HIDE PASSWORD
+document.getElementById("togglePassword")
+.addEventListener("click", function() {
+
+    if (passwordInput.type === "password") {
+
+        passwordInput.type = "text";
+        this.textContent = "Hide";
+
+    } else {
+
+        passwordInput.type = "password";
+        this.textContent = "Show";
+
+    }
+
+});
+
+// LOGIN
+loginForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    message.style.color = "#c04d70";
+    message.textContent = "";
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Please wait...";
+
+    try {
+
+        // ADMIN LOGIN
+        if (accountType.value === "admin") {
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            const { data, error } =
+                await supabase.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+            if (error) {
+                throw error;
+            }
+
+            const user = data.user;
+
+            const { data: profile, error: profileError } =
+                await supabase
+                    .from("profiles")
+                    .select("role")
+                    .eq("user_id", user.id)
+                    .maybeSingle();
+
+            if (profileError) {
+                await supabase.auth.signOut();
+                throw profileError;
+            }
+
+            if (!profile || profile.role !== "admin") {
+
+                await supabase.auth.signOut();
+
+                throw new Error(
+                    "Access denied. This account is not authorized as an admin."
+                );
+
+            }
+
+            message.style.color = "#39834d";
+            message.textContent = "Login successful! Redirecting...";
+
+            window.location.href = "./admin/dashboard.html";
+
+            return;
+
+        }
+
+        // STUDENT LOGIN
+        if (accountType.value === "student") {
+
+            const lrn = lrnInput.value.trim();
+
+            if (!/^[0-9]{12}$/.test(lrn)) {
+
+                throw new Error(
+                    "Please enter a valid 12-digit LRN."
+                );
+
+            }
+
+            throw new Error(
+                "Student LRN authentication is not connected yet. " +
+                "Student account activation and secure LRN login must be configured first."
+            );
+
+        }
+
+    } catch (error) {
+
+        message.style.color = "#c04d70";
+        message.textContent = error.message;
+
+    } finally {
+
+        loginButton.disabled = false;
+        loginButton.textContent = "Log In";
+
+    }
+
+});
+
+// FORGOT PASSWORD
+document.getElementById("forgotPassword")
+.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    if (accountType.value === "student") {
+
+        message.textContent =
+            "Please contact your teacher for student account assistance.";
+
+    } else {
+
+        message.textContent =
+            "Please contact the system administrator to reset your password.";
+
+    }
+
+});
+
+</script>
+
 </body>
 </html>
+```
