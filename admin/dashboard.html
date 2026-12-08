@@ -343,8 +343,8 @@ td {
 
     <div class="nav-title">ADMIN MENU</div>
 
-    <a href="dashboard.html" class="nav-link active">🏠 Dashboard</a>
-    <a href="students.html" class="nav-link">👩‍🎓 Student Records</a>
+    <a href="./dashboard.html" class="nav-link active">🏠 Dashboard</a>
+    <a href="./students.html" class="nav-link">👩‍🎓 Student Records</a>
     <a href="#" class="nav-link">📚 Learning Modules</a>
     <a href="#" class="nav-link">📝 Assessments</a>
     <a href="#" class="nav-link">📊 Reports</a>
@@ -444,7 +444,7 @@ td {
                     Download CSV Template
                 </button>
 
-                <button class="primary-btn" onclick="location.href='students.html'">
+                <button class="primary-btn" onclick="openStudentsPage()">
                     + Add Students
                 </button>
             </div>
@@ -500,6 +500,10 @@ td {
 </div>
 
 <script>
+function openStudentsPage() {
+    window.location.assign("./students.html");
+}
+
 function downloadTemplate() {
     const csv = "LRN,Full Name,Grade Level,Strand\n";
 
